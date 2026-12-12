@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="966" viewBox="0 0 960 966" role="img" aria-labelledby="diagramTitle diagramDesc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <title id="diagramTitle">OmniLens AI Privacy Pipeline Architecture</title>
+  <desc id="diagramDesc">On-device privacy redaction fails closed: smart glasses capture goes through an on-device face and PII detector that blurs detected regions, and if detection errors, times out, or fails, the entire frame is blurred. No raw frame leaves the device. Saved memory then follows Save, Recall, Delete, and Verify. Save is POST /api/v1/memories with User Approved consent, encryption enabled, userId scope, and retention 30d, 90d, 1y, or Permanent with expiresAt auto-purge. Recall is GET /api/v1/memories?q= for user-scoped search and retrieval. Delete is DELETE /api/v1/memories/:id, which creates a unique indexed deletionId and writes AuditLog. Verify is GET /api/v1/deletion/:id/verify and runs five checks: DB row gone, search index cleared, cache cleared, audit entry logged, and 24h backup purge scheduled, with outcome Passed or Pending.</desc>
+  <style>
+    svg, text, tspan {
+      font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0C5F5B"/>
+    </marker>
+    <marker id="arrowFail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#9F1239"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="966" fill="#F3F5F8"/>
+
+  <text x="28" y="28" fill="#0C5F5B" font-size="11" font-weight="700">OMNILENS AI</text>
+  <text x="28" y="66" fill="#111827" font-size="26" font-weight="700">Privacy pipeline</text>
+  <text x="28" y="92" fill="#1F2937" font-size="14">On-device redaction, then save, recall, delete, and verify.</text>
+
+  <!-- On-device redaction -->
+  <g id="redaction">
+    <rect x="16" y="108" width="928" height="300" rx="16" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+    <text x="36" y="142" fill="#111827" font-size="16" font-weight="700">On-device privacy redaction layer</text>
+    <rect x="796" y="124" width="128" height="26" rx="13" fill="#9F1239"/>
+    <text x="860" y="141" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">FAIL-CLOSED</text>
+
+    <g id="capture">
+      <rect x="36" y="160" width="198" height="82" rx="12" fill="#F8FAFC" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="52" y="182" fill="#0C5F5B" font-size="11" font-weight="700">CAPTURE</text>
+      <text x="52" y="204" fill="#111827" font-size="15" font-weight="700">Smart glasses</text>
+      <text x="52" y="226" fill="#1F2937" font-size="13">Camera capture</text>
+    </g>
+    <g id="detect">
+      <rect x="266" y="160" width="198" height="82" rx="12" fill="#F8FAFC" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="282" y="182" fill="#0C5F5B" font-size="11" font-weight="700">DETECT</text>
+      <text x="282" y="204" fill="#111827" font-size="15" font-weight="700">Face &amp; PII</text>
+      <text x="282" y="226" fill="#1F2937" font-size="13">On-device detector</text>
+    </g>
+    <g id="redact-regions">
+      <rect x="496" y="160" width="198" height="82" rx="12" fill="#F8FAFC" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="512" y="182" fill="#0C5F5B" font-size="11" font-weight="700">REDACT</text>
+      <text x="512" y="204" fill="#111827" font-size="15" font-weight="700">Blur regions</text>
+      <text x="512" y="226" fill="#1F2937" font-size="13">Detected faces &amp; PII</text>
+    </g>
+    <g id="boundary">
+      <rect x="726" y="160" width="198" height="82" rx="12" fill="#E6F6F4" stroke="#8DCFC8" stroke-width="1"/>
+      <text x="742" y="182" fill="#0C5F5B" font-size="11" font-weight="700">BOUNDARY</text>
+      <text x="742" y="204" fill="#111827" font-size="15" font-weight="700">Redacted frame</text>
+      <text x="742" y="226" fill="#1F2937" font-size="13">Only this may leave</text>
+    </g>
+
+    <line x1="240" y1="201" x2="256" y2="201" stroke="#0C5F5B" stroke-width="1.75" marker-end="url(#arrow)"/>
+    <line x1="470" y1="201" x2="486" y2="201" stroke="#0C5F5B" stroke-width="1.75" marker-end="url(#arrow)"/>
+    <line x1="700" y1="201" x2="716" y2="201" stroke="#0C5F5B" stroke-width="1.75" marker-end="url(#arrow)"/>
+
+    <line x1="365" y1="242" x2="365" y2="262" stroke="#9F1239" stroke-width="1.75" marker-end="url(#arrowFail)"/>
+    <text x="378" y="262" fill="#9F1239" font-size="12" font-weight="700">on failure</text>
+
+    <g id="fail-closed">
+      <rect x="36" y="270" width="888" height="120" rx="12" fill="#FFF1F2" stroke="#F6C9D1" stroke-width="1"/>
+      <rect x="52" y="294" width="128" height="72" rx="10" fill="#9F1239"/>
+      <text x="116" y="322" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">FAIL</text>
+      <text x="116" y="346" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">CLOSED</text>
+      <text x="200" y="310" fill="#9F1239" font-size="15" font-weight="700">Detection error, timeout, or failure</text>
+      <text x="200" y="336" fill="#111827" font-size="14">blurs the entire frame before anything is sent.</text>
+      <text x="200" y="364" fill="#111827" font-size="15" font-weight="700">No raw frame ever leaves the device.</text>
+    </g>
+  </g>
+
+  <!-- Save, recall, delete, verify -->
+  <g id="pipeline">
+    <rect x="16" y="424" width="928" height="526" rx="16" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+    <text x="36" y="456" fill="#111827" font-size="16" font-weight="700">Save → Recall → Delete → Verify</text>
+    <text x="36" y="480" fill="#1F2937" font-size="13">Each call is scoped by userId. Deletion counts only when all five checks pass.</text>
+
+    <g id="save">
+      <rect x="36" y="496" width="888" height="126" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <circle cx="60" cy="522" r="13" fill="#0C5F5B"/>
+      <text x="60" y="527" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">1</text>
+      <text x="84" y="528" fill="#111827" font-size="16" font-weight="700">Save</text>
+      <text x="140" y="528" fill="#0C5F5B" font-size="13" font-weight="700">POST /api/v1/memories</text>
+      <rect x="84" y="544" width="196" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="98" y="563" fill="#111827" font-size="13">Consent: &quot;User Approved&quot;</text>
+      <rect x="288" y="544" width="154" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="302" y="563" fill="#111827" font-size="13">Encryption enabled</text>
+      <rect x="450" y="544" width="140" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="464" y="563" fill="#111827" font-size="13">Scoped by userId</text>
+      <rect x="84" y="580" width="254" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="98" y="599" fill="#111827" font-size="13">Retention: 30d · 90d · 1y · Permanent</text>
+      <rect x="346" y="580" width="158" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="360" y="599" fill="#111827" font-size="13">expiresAt auto-purge</text>
+    </g>
+
+    <g id="recall">
+      <rect x="36" y="634" width="888" height="88" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <circle cx="60" cy="658" r="13" fill="#0C5F5B"/>
+      <text x="60" y="663" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">2</text>
+      <text x="84" y="664" fill="#111827" font-size="16" font-weight="700">Recall</text>
+      <text x="148" y="664" fill="#0C5F5B" font-size="13" font-weight="700">GET /api/v1/memories?q=</text>
+      <rect x="84" y="678" width="242" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="98" y="697" fill="#111827" font-size="13">User-scoped search &amp; retrieval</text>
+    </g>
+
+    <g id="delete">
+      <rect x="36" y="734" width="888" height="88" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <circle cx="60" cy="760" r="13" fill="#0C5F5B"/>
+      <text x="60" y="765" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">3</text>
+      <text x="84" y="766" fill="#111827" font-size="16" font-weight="700">Delete</text>
+      <text x="156" y="766" fill="#0C5F5B" font-size="13" font-weight="700">DELETE /api/v1/memories/:id</text>
+      <rect x="84" y="780" width="200" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="98" y="799" fill="#111827" font-size="13">Unique indexed deletionId</text>
+      <rect x="292" y="780" width="156" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="306" y="799" fill="#111827" font-size="13">Logged to AuditLog</text>
+    </g>
+
+    <g id="verify">
+      <rect x="36" y="834" width="888" height="100" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <circle cx="60" cy="860" r="13" fill="#0C5F5B"/>
+      <text x="60" y="865" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">4</text>
+      <text x="84" y="866" fill="#111827" font-size="16" font-weight="700">Verify</text>
+      <text x="152" y="866" fill="#0C5F5B" font-size="13" font-weight="700">GET /api/v1/deletion/:id/verify</text>
+      <rect x="752" y="848" width="70" height="26" rx="13" fill="#D1FAE5"/>
+      <text x="787" y="865" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">Passed</text>
+      <rect x="830" y="848" width="78" height="26" rx="13" fill="#FEF3C7"/>
+      <text x="869" y="865" text-anchor="middle" fill="#92400E" font-size="12" font-weight="700">Pending</text>
+      <rect x="84" y="886" width="112" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="98" y="905" fill="#111827" font-size="13">DB row gone</text>
+      <rect x="204" y="886" width="162" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="218" y="905" fill="#111827" font-size="13">Search index cleared</text>
+      <rect x="374" y="886" width="120" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="388" y="905" fill="#111827" font-size="13">Cache cleared</text>
+      <rect x="502" y="886" width="150" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="516" y="905" fill="#111827" font-size="13">Audit entry logged</text>
+      <rect x="660" y="886" width="214" height="28" rx="14" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1"/>
+      <text x="674" y="905" fill="#111827" font-size="13">24h backup purge scheduled</text>
+    </g>
+
+    <line x1="60" y1="535" x2="60" y2="645" stroke="#8DCFC8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="60" y1="671" x2="60" y2="747" stroke="#8DCFC8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="60" y1="773" x2="60" y2="847" stroke="#8DCFC8" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
