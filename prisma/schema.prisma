@@ -1,6 +1,7 @@
-// OmniLens AI — Prisma schema v1 (exactly as specified in the Memo / master prompt)
+// OmniLens AI — Prisma schema
 // Production database: PostgreSQL (Neon or Supabase free tier).
 // DATABASE_URL comes from the environment only — never commit a real .env.
+// Shapes follow docs/API_CONTRACT.md and docs/TRUST_ENGINE.md.
 
 generator client {
   provider = "prisma-client-js"
@@ -12,18 +13,33 @@ datasource db {
 }
 
 model Memory {
-  id        String   @id @default(cuid())
-  text      String
-  category  String
-  retention String
-  consent   String
-  createdAt DateTime @default(now())
+  id         String    @id @default(cuid())
+  userId     String?
+  text       String
+  category   String
+  retention  String
+  consent    String
+  encryption String    @default("Enabled")
+  expiresAt  DateTime?
+  deletionId String?   @unique
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([createdAt])
 }
 
 model AuditLog {
   id         String   @id @default(cuid())
+  userId     String?
   action     String
   memoryId   String?
   deletionId String?
+  consent    String?
   createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([memoryId])
+  @@index([deletionId])
+  @@index([createdAt])
 }
