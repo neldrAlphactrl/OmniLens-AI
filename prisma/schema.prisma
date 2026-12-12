@@ -1,6 +1,9 @@
-// OmniLens AI — Prisma schema v1 (exactly as specified in the Memo / master prompt)
-// Production database: PostgreSQL (Neon or Supabase free tier).
+// OmniLens AI — Prisma schema
+// Production database: PostgreSQL (Neon or Supabase).
 // DATABASE_URL comes from the environment only — never commit a real .env.
+//
+// Records are scoped by userId. Timed retention sets expiresAt.
+// deletionId is the unique, indexed key for a verifiable deletion receipt.
 
 generator client {
   provider = "prisma-client-js"
@@ -12,18 +15,63 @@ datasource db {
 }
 
 model Memory {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
+  userId    String
   text      String
   category  String
   retention String
   consent   String
-  createdAt DateTime @default(now())
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([expiresAt])
+}
+
+/// Search index, separate from the memory row so deletion can prove it was updated.
+model SearchDocument {
+  memoryId String @id
+  userId   String
+  text     String
+  category String
+
+  @@index([userId])
+}
+
+/// Retrieval cache. Entries that mention a memory are removed on delete and re-checked.
+model RetrievalCacheEntry {
+  id        String @id @default(cuid())
+  userId    String
+  cacheKey  String
+  memoryIds Json
+
+  @@unique([userId, cacheKey])
+  @@index([userId])
 }
 
 model AuditLog {
   id         String   @id @default(cuid())
+  userId     String
   action     String
   memoryId   String?
-  deletionId String?
+  deletionId String?  @unique
   createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([deletionId])
+}
+
+model DeletionReceipt {
+  id            String   @id @default(cuid())
+  deletionId    String   @unique
+  userId        String
+  memoryId      String
+  status        String
+  steps         Json
+  backupPurgeAt DateTime
+  createdAt     DateTime @default(now())
+
+  @@index([deletionId])
+  @@index([userId])
+  @@index([memoryId])
 }

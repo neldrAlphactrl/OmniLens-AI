@@ -16,9 +16,9 @@ An always-with-you companion that sees what you see and helps you build anything
 - Transparent auditing — every create/delete is logged
 
 ## Stack
-Next.js (App Router) + TypeScript, PostgreSQL + Prisma (`Memory`, `AuditLog`).
+Next.js (App Router) + TypeScript, PostgreSQL + Prisma (`Memory`, `SearchDocument`, `RetrievalCacheEntry`, `AuditLog`, `DeletionReceipt`).
 
-**Stack notes:** (1) Data layer (`src/lib/store.ts`): Prisma/Postgres is used when `DATABASE_URL` is set; when it is not set, an in-memory store is used so the demo and acceptance tests run anywhere with no database/credentials. (2) Styling: mobile-first plain CSS in `src/app/globals.css` instead of Tailwind, to keep the install light in a phone-only workflow — component logic is unchanged and Tailwind can be added later.
+**Stack notes:** (1) Data layer (`src/lib/store.ts`): Prisma/Postgres is used when `DATABASE_URL` is set; when it is not set, an in-memory store is used so the demo and acceptance tests run anywhere with no database/credentials. In production (`NODE_ENV=production`) a missing `DATABASE_URL` throws — the process will not silently fall back to memory. Memories, search, cache, audit, and deletion receipts are scoped by `userId`. Retention `30d` / `90d` / `1y` sets `expiresAt`; `purgeExpired` deletes expired rows and verifies each deletion. (2) Styling: mobile-first plain CSS in `src/app/globals.css` instead of Tailwind, to keep the install light in a phone-only workflow — component logic is unchanged and Tailwind can be added later. (3) On-device privacy: `src/lib/privacy/redact.ts` blurs detected face/PII regions and, if detection throws, times out, errors, or is missing, blurs the whole frame before anything can be transmitted.
 
 ## Run it
 ```bash
@@ -27,9 +27,11 @@ cp .env.example .env   # fill in DATABASE_URL for a real Postgres (Neon/Supabase
 npx prisma generate
 npx prisma db push     # only when DATABASE_URL is set
 npm run dev            # http://localhost:3000
+npm test               # redaction, store, and API contract tests
 ```
 
 ## API (base /api/v1)
+Every route requires an `x-user-id` header. The home page sends a per-browser id. Queries, deletes, verification, and the audit log only see that user's records.
 - `POST /memories` `{text, category, retention, consent}` — 201, or 400 without consent / empty text
 - `GET /memories?q=` — Recall/search
 - `DELETE /memories/:id` — returns `deletionId` (del_xxxxxx) + 5 verification steps

@@ -1,0 +1,218 @@
+:root {
+  --paper: #f3efe4;
+  --ink: #1c1915;
+  --muted: #625c53;
+  --line: #e0d8c8;
+  --card: #fffcf7;
+  --green: #0e6b4f;
+  --green-soft: #e7f5ee;
+  --clay: #9a3e24;
+  --shadow: 0 16px 40px rgba(48, 36, 18, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 480px at 10% -10%, rgba(14, 107, 79, 0.08), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.masthead {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.mark {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+}
+
+.mark::after {
+  content: "";
+  position: absolute;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--green);
+  border-radius: 50%;
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+h1, h2 {
+  font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.lede {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  padding: 1rem;
+  margin: 0 0 0.9rem;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 0.2rem;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.35rem;
+}
+
+label {
+  display: block;
+  font-size: 0.92rem;
+  margin: 0.75rem 0 0.3rem;
+}
+
+textarea, input, select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 0.7rem;
+  padding: 0.75rem 0.8rem;
+  font: inherit;
+  font-size: 16px;
+}
+
+textarea { min-height: 6.5rem; resize: vertical; }
+
+button {
+  font: inherit;
+  font-size: 1rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  min-height: 3rem;
+  padding: 0.65rem 1.1rem;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.55; cursor: wait; }
+
+button.primary {
+  background: var(--green);
+  color: white;
+  width: 100%;
+  margin-top: 0.9rem;
+}
+
+button.secondary {
+  background: var(--ink);
+  color: white;
+}
+
+button.danger {
+  background: transparent;
+  color: var(--clay);
+  border-color: var(--clay);
+}
+
+button:focus-visible, textarea:focus, input:focus, select:focus {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.row input { flex: 1; }
+
+.banner, .alert, .memory, .receipt {
+  border-radius: 0.8rem;
+  padding: 0.75rem 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.banner {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.alert {
+  background: #fde8e1;
+  color: var(--clay);
+}
+
+.memory {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.memory p { margin: 0.2rem 0 0.55rem; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.7rem;
+}
+
+.meta span {
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+}
+
+code, .mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  word-break: break-all;
+}
+
+.steps {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.steps li { margin: 0.2rem 0; }
+
+.empty { color: var(--muted); margin: 0.8rem 0 0; }
+
+footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
