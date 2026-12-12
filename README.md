@@ -7,6 +7,8 @@ Demo flow (phone): **Save → Recall → Delete → Verify**
 ## Vision
 An always-with-you companion that sees what you see and helps you build anything. Long-term: discreet everyday smart glasses — 360 camera, live privacy by default (bystander faces and other people's voices auto-blurred in real time, the wearer's voice clear, no raw unblurred stream ever leaves the glasses), prescription compatible.
 
+![OmniLens AI Privacy Pipeline Architecture](docs/assets/privacy-pipeline.svg)
+
 ## Principles
 - User-owned memory — view, export, delete all of your data
 - Explicit consent — no memory saved without consent = "User Approved"
