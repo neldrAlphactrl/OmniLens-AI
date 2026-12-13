@@ -1,0 +1,19 @@
+name: privacy-gate
+on: [push, pull_request]
+jobs:
+  privacy-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Memories POST must check consent
+        run: |
+          grep -rn 'User Approved' src/app/api/v1/memories/route.ts || { echo 'FAIL: POST /memories does not check consent = "User Approved"'; exit 1; }
+          grep -q 'status: 400' src/app/api/v1/memories/route.ts || grep -q '{ status: 400 }' src/app/api/v1/memories/route.ts || { echo 'FAIL: POST /memories does not return 400 on consent failure'; exit 1; }
+      - name: Delete must return verification
+        run: |
+          grep -rn 'deletionId' src/app/api/v1/memories/\[id\]/route.ts || { echo 'FAIL: DELETE does not return a deletionId'; exit 1; }
+          test -f 'src/app/api/v1/deletion/[id]/verify/route.ts' || { echo 'FAIL: deletion verify route missing'; exit 1; }
+          grep -rn 'Passed' 'src/app/api/v1/deletion/[id]/verify/route.ts' || { echo 'FAIL: verify route does not return Passed/Pending'; exit 1; }
+      - name: No .env committed
+        run: |
+          if git ls-files | grep -qx '.env'; then echo 'FAIL: .env is committed'; exit 1; fi
