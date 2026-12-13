@@ -1,13 +1,14 @@
 # Contributing to OwnSight / OmniLens AI
 
-OwnSight is created and owned by **Christen Joseph Eldredge** (neldrAlphactrl).
-Copyright 2026 Christen Joseph Eldredge. Licensed under Apache 2.0.
+OwnSight is created and owned by **neldrAlphactrl**, the project founder.
+Copyright 2026 neldrAlphactrl. Licensed under Apache 2.0.
+The founder is a private individual; this project has no affiliation with any employer.
 
 ## Credit and ownership
 - The Apache 2.0 license requires keeping the copyright notice in every copy.
 - Git history is the public record of who built what, and when.
 - Contributors keep credit for their own contributions; contributing does not transfer ownership of the project, the OwnSight name, or the vision.
-- The OwnSight name and branding belong to Christen Joseph Eldredge. Do not use them to imply endorsement or to pass off a fork as the original.
+- The OwnSight name and branding belong to the founder. Do not use them to imply endorsement or to pass off a fork as the original.
 
 ## How to contribute
 1. Open an issue first for anything big.
