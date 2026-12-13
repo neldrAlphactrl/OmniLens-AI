@@ -1,0 +1,19 @@
+name: security
+on: [push, pull_request]
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Dependency audit
+        run: |
+          npm install --package-lock-only --ignore-scripts || true
+          npm audit --audit-level=high || true
+      - name: Secret scan (simple grep — no keys/tokens/passwords in source)
+        run: |
+          if grep -RInE '(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' --exclude-dir=node_modules --exclude-dir=.next --exclude=security.yml .; then
+            echo 'FAIL: possible secret found'; exit 1
+          fi
+          echo 'No obvious secrets found'
